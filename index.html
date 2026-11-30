@@ -1,7 +1,7 @@
 <!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Orion System V1</title><style>
 :root{color-scheme:dark;--bg:#101413;--panel:#1b211f;--panel2:#252d28;--gold:#d9b975;--muted:#a7b0a7;--line:#4c4a36;--paper:#d6bd87}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#2a3028,#101413 70%);font:15px system-ui,-apple-system,sans-serif;color:#eee9d9}button,input,select{font:inherit}button{cursor:pointer}header{border-bottom:1px solid var(--line);padding:17px max(18px,calc((100vw - 1250px)/2));display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#111614}h1,h2,h3{font-family:Georgia,serif;color:var(--gold);margin:.2em 0 .7em}h1{font-size:26px;letter-spacing:1px}small,.muted{color:var(--muted)}.shell{max-width:1250px;margin:auto;padding:18px}.nav{display:flex;gap:7px;overflow:auto;padding-bottom:12px}.nav button,.btn{background:#242b26;color:#dfd8c5;border:1px solid #55503b;border-radius:8px;padding:11px 14px;white-space:nowrap}.nav button.active,.btn:hover{background:#4b432c;color:#ffe3a1;border-color:#d9b975}.pane{display:none}.pane.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px}.card{background:linear-gradient(150deg,#252d27,#181e1b);border:1px solid #55513e;border-radius:12px;padding:17px;margin-bottom:13px}.stat{font:24px Georgia;color:#f1d397}.chip{display:inline-block;background:#333e32;border:1px solid #62604b;border-radius:20px;padding:4px 9px;font-size:12px;color:#d5d8c5;margin:3px}.item{border-bottom:1px solid #43483e;padding:11px 0}.item:last-child{border-bottom:0}.item strong{color:#ead6a2}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar input,.toolbar select{background:#141a17;border:1px solid #605a43;border-radius:7px;color:#eee;padding:10px;max-width:100%}.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}.map{height:460px;position:relative;overflow:hidden;border:5px solid #574a2d;border-radius:10px;background:radial-gradient(ellipse at 35% 35%,#c3a66d 0%,#b49a66 45%,#8b7852 100%);color:#332b1c;box-shadow:inset 0 0 55px #44341e}.map:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 45% 48%,transparent 0 23px,#564f3420 24px 26px);pointer-events:none}.river{position:absolute;top:5%;left:9%;width:70%;height:100%;border-left:10px solid #668e8a;border-radius:45%;transform:rotate(39deg);opacity:.8}.forest{position:absolute;left:12%;top:13%;width:48%;height:36%;background:#61734e88;clip-path:polygon(5% 35%,25% 0,47% 20%,65% 5%,90% 35%,100% 90%,70% 100%,30% 80%);filter:blur(5px)}.mountains{position:absolute;right:0;top:0;width:32%;height:33%;background:#685c47;clip-path:polygon(0 90%,16% 35%,29% 70%,46% 8%,60% 55%,80% 0,100% 85%,100% 100%,0 100%);opacity:.7}.fog{position:absolute;right:-2%;top:0;width:38%;height:100%;background:linear-gradient(90deg,transparent,#252b27db 38%,#171d1df5);pointer-events:none}.marker{position:absolute;transform:translate(-50%,-50%);background:#eee1b7;color:#322b1c;border:2px solid #705c34;border-radius:16px;padding:5px 9px;font:700 12px Georgia;max-width:130px;white-space:normal;text-align:center;box-shadow:0 2px 10px #29251a77}.marker.known{background:#c1b5a0;border-style:dashed}.marker.selected{outline:3px solid #e8ca70}.mapcaption{position:absolute;bottom:10px;left:10px;background:#342b1ad9;color:#f1ddb0;padding:5px 9px;border-radius:5px;font-size:12px}.map-side{background:#1d241f;border:1px solid #55513e;border-radius:10px;padding:14px}.legend{font-size:13px;line-height:1.9}.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#2b2d22;color:#d9d6bd}.footer{margin:25px 0;color:#a8a99a;font-size:12px}.search{width:100%;max-width:400px}.hide{display:none!important}@media(max-width:750px){.mapwrap{grid-template-columns:1fr}.map{height:350px}header{padding:14px}.shell{padding:12px}.marker{font-size:11px}}
 .orion-week{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}.orion-week article{min-width:0;overflow-wrap:anywhere}.orion-week [aria-current="date"]{outline:2px solid #a7d0aa;outline-offset:-2px}.orion-week h3{font-size:1rem}.orion-week .btn{white-space:normal}.orion-repeat{align-items:end;margin:12px 0}.orion-repeat label{display:grid;gap:4px}.orion-repeat input{max-width:100%}@media(max-width:900px){.orion-week{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.orion-week{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101413"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><header><div><h1>✦ ORION SYSTEM <small>V1</small></h1><small id="worldline">Valdren · Dag 12344</small></div><div class="toolbar"><button class="btn" id="export">↓ Eksportér JSON</button><button class="btn" id="importBtn">↑ Importér JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div></header><main class="shell"><nav class="nav" id="nav"></nav><div id="content"></div><div class="footer">Lokal udgave · Ændringer gemmes i denne browser. Eksportér JSON for sikkerhedskopi og overførsel mellem enheder. Ingen direkte ChatGPT- eller Google Drev-synkronisering.</div></main>
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101413"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><header><div><h1>✦ ORION SYSTEM <small>V1</small></h1><small id="worldline">Valdren · Dag 12344</small></div><div class="toolbar"><button class="btn" id="export">↓ Eksportér JSON</button><button class="btn" id="importBtn">↑ Importér JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div></header><main class="shell"><nav class="nav" id="nav"></nav><section class="card" id="storyUpdate" aria-live="polite" hidden></section><div id="content"></div><div class="footer">Lokal udgave · Ændringer gemmes i denne browser. Eksportér JSON for sikkerhedskopi og overførsel mellem enheder. Ingen direkte ChatGPT- eller Google Drev-synkronisering.</div></main>
 <script id="seed" type="application/json">{
   "schemaVersion": 1,
   "world": {"day": 12344, "location": "Veld", "kingdom": "Valdren", "calendarNote": "Årets tidsspring afsluttet"},
@@ -181,6 +181,79 @@ function renderCalendar(container, focusId) {
     (target.disabled ? container.querySelector('#currentWeek') : target).focus();
   }
 }
+function previewStoryUpdate() {
+  if (!location.hash.startsWith('#opdater?')) return;
+  const params = new URLSearchParams(location.hash.slice('#opdater?'.length));
+  const id = params.get('id') ?? '';
+  const daysText = params.get('dage') ?? '';
+  const days = Number(daysText);
+  const title = params.get('titel')?.trim() ?? '';
+  const note = params.get('note')?.trim() ?? '';
+  const box = document.getElementById('storyUpdate');
+  box.hidden = false;
+  const close = () => {
+    window.history.replaceState(null, '', location.pathname + location.search);
+    box.hidden = true;
+    box.replaceChildren();
+  };
+  const readLatest = () => JSON.parse(localStorage.getItem('orion-v1')) ?? data;
+  const wasApplied = snapshot => snapshot.storyUpdateIds?.includes(id);
+  const show = (message, buttonLabel, saveAction) => {
+    box.innerHTML = `<h2>Opdatér Orion</h2><p>${esc(message)}</p>
+      <div class="toolbar">${saveAction ? `<button class="btn" id="applyStoryUpdate">${buttonLabel}</button>` : ''}
+      <button class="btn" id="closeStoryUpdate">${saveAction ? 'Annullér' : 'Luk'}</button></div>`;
+    box.querySelector('#closeStoryUpdate').onclick = close;
+    if (saveAction) box.querySelector('#applyStoryUpdate').onclick = saveAction;
+    box.scrollIntoView({block:'nearest'});
+  };
+  if (!/^[A-Za-z0-9_-]{8,80}$/.test(id) || !/^\d{1,5}$/.test(daysText) ||
+      title.length > 120 || note.length > 2000 || (!days && !title && !note)) {
+    show('Linket indeholder en ugyldig opdatering.');
+    return;
+  }
+  try {
+    const snapshot = readLatest();
+    if (wasApplied(snapshot)) {
+      show('Denne opdatering er allerede gemt.');
+      return;
+    }
+    const from = Number(snapshot.world.day);
+    const to = from + days;
+    if (!Number.isSafeInteger(from) || from < 1 || !Number.isSafeInteger(to)) {
+      show('Den gemte spildag kunne ikke læses.');
+      return;
+    }
+    const heading = title || 'Historieopdatering';
+    const message = `${days} spildage · ${fantasyDate(from)} → ${fantasyDate(to)}${title || note ? ` · ${heading}${note ? ` — ${note}` : ''}` : ''}`;
+    show(message, 'Gem opdatering', () => {
+      try {
+        const latest = readLatest();
+        if (wasApplied(latest) || Number(latest.world.day) !== from) {
+          previewStoryUpdate();
+          return;
+        }
+        const updated = {
+          ...latest,
+          world: {...latest.world, day: to},
+          storyUpdateIds: [...(latest.storyUpdateIds ?? []), id],
+          history: [...(latest.history ?? []), {day:to, type:'historie', summary:days ? `${heading} · +${days} spildage` : heading}],
+          journal: title || note ? [...(latest.journal ?? []), {day:to, title:heading, text:note}] : latest.journal
+        };
+        localStorage.setItem('orion-v1', JSON.stringify(updated));
+        data = updated;
+        weekOffset = 0;
+        active = 'Calendar';
+        render();
+        window.history.replaceState(null, '', location.pathname + location.search);
+        show('Opdateringen er gemt.');
+      } catch {
+        show('Opdateringen kunne ikke gemmes. Åbn linket igen for at prøve på ny.');
+      }
+    });
+  } catch {
+    show('De lokale spildata kunne ikke læses.');
+  }
+}
 function renderMap(d){d.innerHTML=`<h2>Map · Valdren</h2><p class="notice">Skematisk fantasykort. Punkterne er ikke verificerede geografiske koordinater. Kortet skelner mellem besøgt, kendt fra kilder og ukendt.</p><div class="mapwrap"><div class="map" id="map"><div class="river"></div><div class="forest"></div><div class="mountains"></div><div class="fog"></div>${data.map.places.map(p=>`<button class="marker ${p.knowledge==='visited'?'':'known'} ${chosen===p.id?'selected':''}" data-place="${esc(p.id)}" style="left:${Math.max(3,Math.min(95,Number(p.x)||50))}%;top:${Math.max(5,Math.min(92,Number(p.y)||50))}%">${p.knowledge==='visited'?'◆':'◇'} ${esc(p.name)}</button>`).join('')}<div class="mapcaption">✥ Valdren · Ikke i målestok</div></div><aside class="map-side"><h3>Kortarkiv</h3><div class="legend">◆ Besøgt af Orion<br>◇ Kendt fra oplysninger<br>◼ Ukendt område (Fog of War)</div><hr><h3>Steder</h3>${data.map.places.map(p=>`<button class="btn" style="width:100%;text-align:left;margin:3px 0" data-place="${esc(p.id)}">${esc(p.name)}</button>`).join('')}<div id="placeInfo"></div><hr><h3>Erhvervede kort</h3>${data.map.charts.length?data.map.charts.map(c=>item(c.name,c.source)).join(''):'<p class="muted">Ingen registrerede kort endnu.</p>'}<button class="btn" id="addChart">+ Registrér kort</button></aside></div>`;document.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{chosen=b.dataset.place;renderMap(d)});let p=data.map.places.find(x=>x.id===chosen);if(p)document.getElementById('placeInfo').innerHTML=`<div class="card" style="margin-top:10px"><h3>${esc(p.name)}</h3><span class="chip">${p.knowledge==='visited'?'Besøgt':'Kendt, ikke besøgt'}</span><p>${esc(p.description)}</p></div>`;document.getElementById('addChart').onclick=()=>{const name=prompt('Kortets navn?');if(!name?.trim())return;const source=prompt('Hvordan fik Orion kortet? (købt/fundet/gave/tegnet)')||'Kilde ikke angivet';data.map.charts.push({name:name.trim(),source,day:data.world.day});data.history.push({day:data.world.day,type:'kort',summary:`Kort registreret: ${name.trim()}`});save();renderMap(d)}}
-document.getElementById('export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`orion_data_day_${data.world.day}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};document.getElementById('importBtn').onclick=()=>document.getElementById('file').click();document.getElementById('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const incoming=JSON.parse(await f.text());if(!incoming.world||!incoming.character||!incoming.map||!Array.isArray(incoming.skills))throw Error('Manglende datafelter');if(!confirm('Importér JSON og erstat den aktuelle lokale status? Eksportér først en backup, hvis du vil bevare den.'))return;data=incoming;save();render();alert('Data importeret.')}catch(err){alert('Import mislykkedes: '+err.message)}e.target.value=''};render();
+document.getElementById('export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`orion_data_day_${data.world.day}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};document.getElementById('importBtn').onclick=()=>document.getElementById('file').click();document.getElementById('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const incoming=JSON.parse(await f.text());if(!incoming.world||!incoming.character||!incoming.map||!Array.isArray(incoming.skills))throw Error('Manglende datafelter');if(!confirm('Importér JSON og erstat den aktuelle lokale status? Eksportér først en backup, hvis du vil bevare den.'))return;data=incoming;save();render();alert('Data importeret.')}catch(err){alert('Import mislykkedes: '+err.message)}e.target.value=''};render();if (typeof location !== 'undefined') { previewStoryUpdate(); window.addEventListener('hashchange', previewStoryUpdate); }
 </script><script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(console.warn));}</script></body></html>
