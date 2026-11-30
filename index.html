@@ -86,7 +86,7 @@ function fantasyDate(day) {
   return `År ${year} · Måned ${month} · Dag ${dayOfMonth}`;
 }
 
-  const initial=JSON.parse(document.getElementById('seed').textContent);let data;try{data=JSON.parse(localStorage.getItem('orion-v1'))||initial}catch{data=initial}let active='Character',chosen=null,skillFilter='Alle';const tabs=['Character','Skills','Professions','Inventory','Journal','Quests','Map','Calendar'];const icons=['♙','✧','⚒','▣','☷','⚑','◈','▦'];const esc=s=>String(s??'Ikke fastlagt').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const value=x=>x===null||x===undefined?'Ikke fastlagt':esc(x);function save(){localStorage.setItem('orion-v1',JSON.stringify(data))}function item(title,body,tag=''){return `<div class="item"><div class="row"><strong>${esc(title)}</strong>${tag?`<span class="chip">${esc(tag)}</span>`:''}</div><div class="muted">${esc(body||'')}</div></div>`}function cards(rows){return `<div class="grid">${rows.map(r=>`<section class="card"><h3>${esc(r[0])}</h3>${r[1]}</section>`).join('')}</div>`}function render(){document.getElementById('worldline').textContent=`${data.world.kingdom} · ${fantasyDate(data.world.day)} · ${data.world.location}`;document.getElementById('nav').innerHTML=tabs.map((t,i)=>`<button data-tab="${t}" class="${active===t?'active':''}">${icons[i]} ${t}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{active=b.dataset.tab;render()});const d=document.getElementById('content');if(active==='Character'){let c=data.character;d.innerHTML=`<h2>Orion · Karakter</h2>`+cards([['Identitet',item('Navn',c.name)+item('Race',c.species)+item('Sted',data.world.location)],['Progression',item('Karakterlevel',value(c.level))+item('Karakter-XP',value(c.xp))+item('Klasse',value(c.class))+item('Klasselevel',value(c.classLevel))],['Ressourcer',item('Liv',value(c.health))+item('Mana',value(c.mana))+`<p class="muted">${esc(c.notes)}</p>`],['Økonomi',currencyCard(data.currency)],['Skyggerotter',`<div class="stat">${data.companions.shadowRats} + ${data.companions.crystalRat}</div>`+Object.entries(data.companions.specializations).map(([k,v])=>item(k,String(v))).join('')],['Relationer',data.people.map(p=>item(p.name,p.role)).join('')]]);bindCurrencyEditor(d);}else if(active==='Skills'){renderSkills(d)}else if(active==='Professions'){renderProfessions(d)}else if(active==='Inventory'){d.innerHTML='<h2>Inventory</h2>'+cards(data.inventory.map(x=>[x.name,`<span class="chip">${esc(x.type)}</span>`]))}else if(active==='Journal'){d.innerHTML='<h2>Journal</h2>'+`<section class="card">${[...data.journal].sort((a,b)=>b.day-a.day).map(j=>item(`${fantasyDate(j.day)} · ${j.title}`,j.text)).join('')}</section>`}else if(active==='Quests'){d.innerHTML='<h2>Quests & projekter</h2>'+cards(data.quests.map(q=>[q.title,`<span class="chip">${esc(q.status)}</span><p>${esc(q.description)}</p>`]))}else if(active==='Calendar'){renderCalendar(d)}else if(active==='Map'){renderMap(d)}}
+  const initial=JSON.parse(document.getElementById('seed').textContent);let data;try{data=JSON.parse(localStorage.getItem('orion-v1'))||initial}catch{data=initial}let active='Character',chosen=null,skillFilter='Alle';const tabs=['Character','Skills','Professions','Inventory','Journal','Quests','Map','Calendar'];const icons=['♙','✧','⚒','▣','☷','⚑','◈','▦'];const esc=s=>String(s??'Ikke fastlagt').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const value=x=>x===null||x===undefined?'Ikke fastlagt':esc(x);function save(){localStorage.setItem('orion-v1',JSON.stringify(data))}function item(title,body,tag=''){return `<div class="item"><div class="row"><strong>${esc(title)}</strong>${tag?`<span class="chip">${esc(tag)}</span>`:''}</div><div class="muted">${esc(body||'')}</div></div>`}function cards(rows){return `<div class="grid">${rows.map(r=>`<section class="card"><h3>${esc(r[0])}</h3>${r[1]}</section>`).join('')}</div>`}function render(){document.getElementById('worldline').textContent=`${data.world.kingdom} · ${fantasyDate(data.world.day)} · ${data.world.location}`;document.getElementById('nav').innerHTML=tabs.map((t,i)=>`<button data-tab="${t}" class="${active===t?'active':''}">${icons[i]} ${t}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{active=b.dataset.tab;render()});const d=document.getElementById('content');if(active==='Character'){let c=data.character;d.innerHTML=`<h2>Orion · Karakter</h2>`+cards([['Identitet',item('Navn',c.name)+item('Race',c.species)+item('Sted',data.world.location)],['Progression',item('Karakterlevel',value(c.level))+item('Karakter-XP',value(c.xp))+item('Klasse',value(c.class))+item('Klasselevel',value(c.classLevel))],['Ressourcer',item('Liv',value(c.health))+item('Mana',value(c.mana))+`<p class="muted">${esc(c.notes)}</p>`],['Økonomi',currencyCard(data.currency)],['Relationer',data.people.map(p=>item(p.name,p.role)).join('')]]);bindCurrencyEditor(d);}else if(active==='Skills'){renderSkills(d)}else if(active==='Professions'){renderProfessions(d)}else if(active==='Inventory'){d.innerHTML='<h2>Inventory</h2>'+cards(data.inventory.map(x=>[x.name,`<span class="chip">${esc(x.type)}</span>`]))}else if(active==='Journal'){d.innerHTML='<h2>Journal</h2>'+`<section class="card">${[...data.journal].sort((a,b)=>b.day-a.day).map(j=>item(`${fantasyDate(j.day)} · ${j.title}`,j.text)).join('')}</section>`}else if(active==='Quests'){d.innerHTML='<h2>Quests & projekter</h2>'+cards(data.quests.map(q=>[q.title,`<span class="chip">${esc(q.status)}</span><p>${esc(q.description)}</p>`]))}else if(active==='Calendar'){renderCalendar(d)}else if(active==='Map'){renderMap(d)}}
 const orionWeekdays = ['Soldag', 'Jorddag', 'Midtdag', 'Vinddag', 'Månedag', 'Hviledag'];
 // The existing one-based calendar starts at year 1, month 1, day 1.
 const weekStart = day => day - ((day - 1) % orionWeekdays.length);
@@ -203,17 +203,27 @@ const skillCatalog = new Map([
   ['Manakontrol', ['Magi', 'Styr mana med større stabilitet.', 'Orion øver kontrol og stabilitet, når han former og styrer sin mana.']],
   ['Manaindføring', ['Magi', 'Øv dig i at føre mana ind.', 'Orion træner at føre mana ind med kontrol.']],
   ['Manaabsorption og udtræk', ['Magi', 'Øv absorption og udtræk af mana.', 'Orion træner at absorbere og trække mana ud.']],
-  ['Skyggerotter – koordinering', ['Selvlærte skills', 'Koordinér skyggerotterne.', 'Orion har selv lært at koordinere sine skyggerotter gennem praktisk erfaring.']]
+  ['Skyggerotte', ['Selvlærte skills', 'Koordinér skyggerotterne.', 'Orion har selv lært at koordinere sine skyggerotter gennem praktisk erfaring.']]
 ]);
+const ratSkill = 'Skyggerotte';
+const legacyRatSkill = 'Skyggerotter – koordinering';
+const skillName = name => name === legacyRatSkill ? ratSkill : name;
 const woodActivities = ['Reparation af døre og møbler', 'Opmåling og planlægning'];
 const skillGroups = ['Standardfærdigheder', 'Praktiske færdigheder', 'Magi', 'Selvlærte skills', 'Skyggemagi', 'Øvrige skills'];
 let openSkill = null;
+
+function countShadowRats(companions) {
+  const shadow = companions?.shadowRats;
+  const crystal = companions?.crystalRat;
+  return Number.isSafeInteger(shadow) && Number.isSafeInteger(crystal)
+    ? String(shadow + crystal) : 'Ikke fastlagt';
+}
 
 function renderSkills(container) {
   const skills = data.skills.filter(skill => !woodActivities.includes(skill.name));
   const tuition = data.apprenticeshipBuffs ?? [];
   const cardInfo = skill => {
-    const known = skillCatalog.get(skill.name);
+    const known = skillCatalog.get(skillName(skill.name));
     const group = skillGroups.includes(skill.group) ? skill.group : known?.[0] ?? 'Øvrige skills';
     const short = skill.shortDescription || known?.[1] || skill.status || 'Indlært færdighed';
     const long = skill.description || known?.[2] || short;
@@ -221,7 +231,7 @@ function renderSkills(container) {
       ...(skill.name === 'Træbearbejdning' ? ['Tømrer'] : []),
       ...(Array.isArray(skill.knownProfessions) ? skill.knownProfessions : [])
     ])];
-    const buffs = tuition.filter(buff => buff.skill === skill.name && buff.active === 'ja');
+    const buffs = tuition.filter(buff => skillName(buff.skill) === skillName(skill.name) && buff.active === 'ja');
     return {group, short, long, links, buffs};
   };
   const visibleGroups = skillGroups.filter(group => skills.some(skill => cardInfo(skill).group === group));
@@ -238,21 +248,22 @@ function renderSkills(container) {
     const sections = visibleGroups.map(group => {
       const cards = skills.map((skill, index) => ({skill, index, info:cardInfo(skill)})).filter(({skill, info}) =>
         info.group === group && (filter.value === 'Alle' || filter.value === group) &&
-        skill.name.toLocaleLowerCase('da').includes(query));
+        (skillName(skill.name).toLocaleLowerCase('da').includes(query) || skill.name.toLocaleLowerCase('da').includes(query)));
       if (!cards.length) return '';
       return `<section><h3>${esc(group)}</h3><div class="skill-grid">${cards.map(({skill, index, info}) => {
         const expanded = openSkill === skill.name;
-        const tile = [...skillCatalog.keys()].indexOf(skill.name);
+        const tile = [...skillCatalog.keys()].indexOf(skillName(skill.name));
         const icon = tile < 0 ? 0 : tile;
-        const details = `<p>${esc(info.long)}</p>${skill.status ? item('Status', skill.status) : ''}
+        const details = `<p>${esc(info.long)}</p>${skill.status && skillName(skill.name) !== ratSkill ? item('Status', skill.status) : ''}
           ${skill.level != null || skill.xp != null || skill.rarity ? item('Level / XP / Rarity', `${skill.level ?? 'Ikke fastlagt'} / ${skill.xp ?? 'Ikke fastlagt'} / ${skill.rarity ?? 'Ikke fastlagt'}`) : ''}
           ${info.links.length ? item('Kendte professionsforbindelser', info.links.join(', ')) : ''}
           ${info.buffs.length ? item('Aktive buffs', info.buffs.map(buff => `${buff.mentor} · ${buff.effect} · ${buff.activity}`).join(' | ')) : ''}
+          ${skillName(skill.name) === ratSkill ? item('Antal', countShadowRats(data.companions)) : ''}
           ${skill.name === 'Træbearbejdning' ? data.skills.filter(entry => woodActivities.includes(entry.name)).map(entry =>
             item(entry.name, [entry.status, entry.level == null ? '' : `Level ${entry.level}`, entry.xp == null ? '' : `XP ${entry.xp}`].filter(Boolean).join(' · '))).join('') : ''}`;
         return `<div><button type="button" class="card skill-card" data-skill-card="${index}" aria-expanded="${expanded}" aria-controls="skill-detail-${index}">
           <span class="skill-icon" aria-hidden="true" style="background-position:${(icon % 4)*100/3}% ${Math.floor(icon/4)*100/3}%"></span>
-          <strong>${esc(skill.name)}</strong><span class="skill-description">${esc(info.short)}</span>
+          <strong>${esc(skillName(skill.name))}</strong><span class="skill-description">${esc(info.short)}</span>
           <span class="skill-tooltip" aria-hidden="true">${esc(info.long)}</span></button>
           <div id="skill-detail-${index}" class="card skill-detail"${expanded ? '' : ' hidden'}>${details}</div></div>`;
       }).join('')}</div></section>`;
@@ -315,7 +326,7 @@ const currencyFields = [['platinum', 'Platin'], ['gold', 'Guld'], ['silver', 'S�
 
 function currencyCard(currency = {}) {
   return currencyFields.map(([field, label]) => item(label, String(currency[field] ?? 'Ikke fastlagt'))).join('') +
-    `<p class="muted">${esc(currency.note ?? '')}</p><details id="currencyEditor">
+    `<details id="currencyEditor">
       <summary>Redigér mønter</summary>
       <form class="toolbar orion-repeat">
         ${currencyFields.map(([field, label]) => `<label>${label}<input name="${field}" inputmode="numeric"
@@ -440,12 +451,13 @@ function sessionChanges(snapshot, changes) {
     const seen = new Set();
     for (const entry of patch) {
       const name = entry?.[key]?.trim?.();
-      const identity = name?.toLocaleLowerCase('da');
+      const nameForMatch = section === 'skills' ? skillName : value => value;
+      const identity = nameForMatch(name)?.toLocaleLowerCase('da');
       if (!sessionObject(entry) || !name || name.length > 120 || seen.has(identity)) {
         throw Error(`Ugyldigt eller gentaget navn for ${label}.`);
       }
       seen.add(identity);
-      const matches = records.filter(item => item[key]?.trim().toLocaleLowerCase('da') === identity);
+      const matches = records.filter(item => nameForMatch(item[key]?.trim())?.toLocaleLowerCase('da') === identity);
       if (matches.length > 1) throw Error(`Flere poster matcher ${name}.`);
       const [current] = matches;
       const {[key]: _name, ...fields} = entry;
