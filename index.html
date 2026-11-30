@@ -80,7 +80,7 @@ function fantasyDate(day) {
   return `År ${year} · Måned ${month} · Dag ${dayOfMonth}`;
 }
 
-  const initial=JSON.parse(document.getElementById('seed').textContent);let data;try{data=JSON.parse(localStorage.getItem('orion-v1'))||initial}catch{data=initial}let active='Character',chosen=null,skillFilter='Alle';const tabs=['Character','Skills','Professions','Inventory','Journal','Quests','Map','Calendar'];const icons=['♙','✧','⚒','▣','☷','⚑','◈','▦'];const esc=s=>String(s??'Ikke fastlagt').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const value=x=>x===null||x===undefined?'Ikke fastlagt':esc(x);function save(){localStorage.setItem('orion-v1',JSON.stringify(data))}function item(title,body,tag=''){return `<div class="item"><div class="row"><strong>${esc(title)}</strong>${tag?`<span class="chip">${esc(tag)}</span>`:''}</div><div class="muted">${esc(body||'')}</div></div>`}function cards(rows){return `<div class="grid">${rows.map(r=>`<section class="card"><h3>${esc(r[0])}</h3>${r[1]}</section>`).join('')}</div>`}function render(){document.getElementById('worldline').textContent=`${data.world.kingdom} · ${fantasyDate(data.world.day)} · ${data.world.location}`;document.getElementById('nav').innerHTML=tabs.map((t,i)=>`<button data-tab="${t}" class="${active===t?'active':''}">${icons[i]} ${t}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{active=b.dataset.tab;render()});const d=document.getElementById('content');if(active==='Character'){let c=data.character;d.innerHTML=`<h2>Orion · Karakter</h2>`+cards([['Identitet',item('Navn',c.name)+item('Race',c.species)+item('Sted',data.world.location)],['Progression',item('Karakterlevel',value(c.level))+item('Karakter-XP',value(c.xp))+item('Klasse',value(c.class))+item('Klasselevel',value(c.classLevel))],['Ressourcer',item('Liv',value(c.health))+item('Mana',value(c.mana))+`<p class="muted">${esc(c.notes)}</p>`],['Økonomi',item('Guld',value(data.currency.gold))+item('Sølv',value(data.currency.silver))+item('Kobber',value(data.currency.copper))+`<p class="muted">${esc(data.currency.note)}</p>`],['Skyggerotter',`<div class="stat">${data.companions.shadowRats} + ${data.companions.crystalRat}</div>`+Object.entries(data.companions.specializations).map(([k,v])=>item(k,String(v))).join('')],['Relationer',data.people.map(p=>item(p.name,p.role)).join('')]]);}else if(active==='Skills'){d.innerHTML=`<h2>Skills & magi</h2><div class="toolbar"><input class="search" id="search" placeholder="Søg efter skill..."><select id="filter"><option>Alle</option><option>Normal</option><option>Uafklaret klassifikation</option></select></div><div id="skillsList"></div>`;document.getElementById('filter').value=skillFilter;const update=()=>{const q=document.getElementById('search').value.toLowerCase();document.getElementById('skillsList').innerHTML=cards(data.skills.filter(s=>(skillFilter==='Alle'||s.kind===skillFilter)&&s.name.toLowerCase().includes(q)).map(s=>[s.name,`<span class="chip">${esc(s.kind)}</span>${item('Status',s.status)}${s.kind!=='Normal'?item('Level / XP / Rarity',`${value(s.level)} / ${value(s.xp)} / ${value(s.rarity)}`):''}`]))};document.getElementById('search').oninput=update;document.getElementById('filter').onchange=e=>{skillFilter=e.target.value;update()};update()}else if(active==='Professions'){d.innerHTML='<h2>Professioner</h2>'+cards(data.professions.map(p=>[p.name,`<span class="chip">${esc(p.rank)}</span>${item('Level',value(p.level))}${item('XP',value(p.xp))}<p class="muted">${esc(p.notes)}</p>`]))}else if(active==='Inventory'){d.innerHTML='<h2>Inventory</h2>'+cards(data.inventory.map(x=>[x.name,`<span class="chip">${esc(x.type)}</span>`]))}else if(active==='Journal'){d.innerHTML='<h2>Journal</h2>'+`<section class="card">${[...data.journal].sort((a,b)=>b.day-a.day).map(j=>item(`${fantasyDate(j.day)} · ${j.title}`,j.text)).join('')}</section>`}else if(active==='Quests'){d.innerHTML='<h2>Quests & projekter</h2>'+cards(data.quests.map(q=>[q.title,`<span class="chip">${esc(q.status)}</span><p>${esc(q.description)}</p>`]))}else if(active==='Calendar'){renderCalendar(d)}else if(active==='Map'){renderMap(d)}}
+  const initial=JSON.parse(document.getElementById('seed').textContent);let data;try{data=JSON.parse(localStorage.getItem('orion-v1'))||initial}catch{data=initial}let active='Character',chosen=null,skillFilter='Alle';const tabs=['Character','Skills','Professions','Inventory','Journal','Quests','Map','Calendar'];const icons=['♙','✧','⚒','▣','☷','⚑','◈','▦'];const esc=s=>String(s??'Ikke fastlagt').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const value=x=>x===null||x===undefined?'Ikke fastlagt':esc(x);function save(){localStorage.setItem('orion-v1',JSON.stringify(data))}function item(title,body,tag=''){return `<div class="item"><div class="row"><strong>${esc(title)}</strong>${tag?`<span class="chip">${esc(tag)}</span>`:''}</div><div class="muted">${esc(body||'')}</div></div>`}function cards(rows){return `<div class="grid">${rows.map(r=>`<section class="card"><h3>${esc(r[0])}</h3>${r[1]}</section>`).join('')}</div>`}function render(){document.getElementById('worldline').textContent=`${data.world.kingdom} · ${fantasyDate(data.world.day)} · ${data.world.location}`;document.getElementById('nav').innerHTML=tabs.map((t,i)=>`<button data-tab="${t}" class="${active===t?'active':''}">${icons[i]} ${t}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{active=b.dataset.tab;render()});const d=document.getElementById('content');if(active==='Character'){let c=data.character;d.innerHTML=`<h2>Orion · Karakter</h2>`+cards([['Identitet',item('Navn',c.name)+item('Race',c.species)+item('Sted',data.world.location)],['Progression',item('Karakterlevel',value(c.level))+item('Karakter-XP',value(c.xp))+item('Klasse',value(c.class))+item('Klasselevel',value(c.classLevel))],['Ressourcer',item('Liv',value(c.health))+item('Mana',value(c.mana))+`<p class="muted">${esc(c.notes)}</p>`],['Økonomi',item('Guld',value(data.currency.gold))+item('Sølv',value(data.currency.silver))+item('Kobber',value(data.currency.copper))+`<p class="muted">${esc(data.currency.note)}</p>`],['Skyggerotter',`<div class="stat">${data.companions.shadowRats} + ${data.companions.crystalRat}</div>`+Object.entries(data.companions.specializations).map(([k,v])=>item(k,String(v))).join('')],['Relationer',data.people.map(p=>item(p.name,p.role)).join('')]]);}else if(active==='Skills'){d.innerHTML=`<h2>Skills & magi</h2><div class="toolbar"><input class="search" id="search" placeholder="Søg efter skill..."><select id="filter"><option>Alle</option><option>Normal</option><option>Uafklaret klassifikation</option></select></div><div id="skillsList"></div>`;document.getElementById('filter').value=skillFilter;const update=()=>{const q=document.getElementById('search').value.toLowerCase();document.getElementById('skillsList').innerHTML=cards(data.skills.filter(s=>(skillFilter==='Alle'||s.kind===skillFilter)&&s.name.toLowerCase().includes(q)).map(s=>[s.name,`<span class="chip">${esc(s.kind)}</span>${item('Status',s.status)}${(s.kind!=='Normal'||s.level!=null||s.xp!=null||s.rarity!=null)?item('Level / XP / Rarity',`${value(s.level)} / ${value(s.xp)} / ${value(s.rarity)}`):''}`]))};document.getElementById('search').oninput=update;document.getElementById('filter').onchange=e=>{skillFilter=e.target.value;update()};update()}else if(active==='Professions'){d.innerHTML='<h2>Professioner</h2>'+cards(data.professions.map(p=>[p.name,`<span class="chip">${esc(p.rank)}</span>${item('Level',value(p.level))}${item('XP',value(p.xp))}<p class="muted">${esc(p.notes)}</p>`]))}else if(active==='Inventory'){d.innerHTML='<h2>Inventory</h2>'+cards(data.inventory.map(x=>[x.name,`<span class="chip">${esc(x.type)}</span>`]))}else if(active==='Journal'){d.innerHTML='<h2>Journal</h2>'+`<section class="card">${[...data.journal].sort((a,b)=>b.day-a.day).map(j=>item(`${fantasyDate(j.day)} · ${j.title}`,j.text)).join('')}</section>`}else if(active==='Quests'){d.innerHTML='<h2>Quests & projekter</h2>'+cards(data.quests.map(q=>[q.title,`<span class="chip">${esc(q.status)}</span><p>${esc(q.description)}</p>`]))}else if(active==='Calendar'){renderCalendar(d)}else if(active==='Map'){renderMap(d)}}
 const orionWeekdays = ['Soldag', 'Jorddag', 'Midtdag', 'Vinddag', 'Månedag', 'Hviledag'];
 // The existing one-based calendar starts at year 1, month 1, day 1.
 const weekStart = day => day - ((day - 1) % orionWeekdays.length);
@@ -181,6 +181,85 @@ function renderCalendar(container, focusId) {
     (target.disabled ? container.querySelector('#currentWeek') : target).focus();
   }
 }
+const sessionFields = {
+  world: ['location', 'kingdom', 'calendarNote'],
+  currency: ['gold', 'silver', 'copper', 'note'],
+  character: ['name', 'species', 'level', 'xp', 'class', 'classLevel', 'health', 'mana', 'notes'],
+  skills: ['kind', 'status', 'level', 'xp', 'rarity'],
+  professions: ['rank', 'level', 'xp', 'notes'],
+  inventory: ['type'],
+  quests: ['status', 'description'],
+  companions: ['shadowRats', 'crystalRat']
+};
+const sessionLabels = {
+  world:'Verden', currency:'Økonomi', character:'Karakter', skills:'Skill',
+  professions:'Profession', inventory:'Udstyr', quests:'Opgave', companions:'Ledsagere',
+  gold:'Guld', silver:'Sølv', copper:'Kobber', name:'Navn', species:'Race',
+  level:'Level', xp:'XP', class:'Klasse', classLevel:'Klasselevel',
+  health:'Liv', mana:'Mana', location:'Sted', kingdom:'Rige', calendarNote:'Kalendernote',
+  notes:'Noter', note:'Note', kind:'Kategori', status:'Status', rank:'Rang',
+  rarity:'Sjældenhed', type:'Type', description:'Beskrivelse',
+  shadowRats:'Skyggerotter', crystalRat:'Krystalrotter'
+};
+const sessionNumbers = new Set(['gold', 'silver', 'copper', 'level', 'xp',
+  'classLevel', 'health', 'mana', 'shadowRats', 'crystalRat']);
+const sessionCollections = {skills:'name', professions:'name', inventory:'name', quests:'title'};
+const sessionDefaults = {
+  skills:{kind:'Uafklaret klassifikation', status:'Ikke fastlagt'},
+  professions:{rank:'Ikke fastlagt'}, inventory:{type:'Ikke fastlagt'},
+  quests:{status:'Ikke fastlagt', description:''}
+};
+const sessionObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+function sessionChanges(snapshot, changes) {
+  if (!sessionObject(changes)) throw Error('Opdateringen skal indeholde navngivne felter.');
+  const update = {};
+  const preview = [];
+  const record = (section, patch, current, label) => {
+    if (!sessionObject(patch) || !Object.keys(patch).length) throw Error(`Tom eller ugyldig ændring i ${label}.`);
+    const next = {...current};
+    for (const [field, amount] of Object.entries(patch)) {
+      if (!sessionFields[section].includes(field) ||
+          (sessionNumbers.has(field) ? !Number.isSafeInteger(amount) || amount < 0 :
+            typeof amount !== 'string' || !amount.trim() || amount.length > 2000)) {
+        throw Error(`Ugyldigt felt i ${label} (${field}).`);
+      }
+      if (current?.[field] === amount) continue;
+      next[field] = amount;
+      preview.push(`${label} · ${sessionLabels[field]} ${current?.[field] ?? 'Ikke fastlagt'} → ${amount}`);
+    }
+    return next;
+  };
+  for (const [section, patch] of Object.entries(changes)) {
+    if (!Object.hasOwn(sessionFields, section)) throw Error(`Ukendt område (${section}).`);
+    const label = sessionLabels[section];
+    const key = sessionCollections[section];
+    if (!key) {
+      update[section] = record(section, patch, snapshot[section], label);
+      continue;
+    }
+    if (!Array.isArray(patch) || !patch.length || patch.length > 30) throw Error(`Ugyldig liste for ${label}.`);
+    const records = [...(snapshot[section] ?? [])];
+    const seen = new Set();
+    for (const entry of patch) {
+      const name = entry?.[key]?.trim?.();
+      const identity = name?.toLocaleLowerCase('da');
+      if (!sessionObject(entry) || !name || name.length > 120 || seen.has(identity)) {
+        throw Error(`Ugyldigt eller gentaget navn for ${label}.`);
+      }
+      seen.add(identity);
+      const matches = records.filter(item => item[key]?.trim().toLocaleLowerCase('da') === identity);
+      if (matches.length > 1) throw Error(`Flere poster matcher ${name}.`);
+      const [current] = matches;
+      const {[key]: _name, ...fields} = entry;
+      const next = record(section, fields, current, `${label} ${name}`);
+      if (current) records[records.indexOf(current)] = next;
+      else records.push({[key]:name, ...sessionDefaults[section], ...next});
+    }
+    update[section] = records;
+  }
+  return {update, preview};
+}
 function previewStoryUpdate() {
   if (!location.hash.startsWith('#opdater?')) return;
   const params = new URLSearchParams(location.hash.slice('#opdater?'.length));
@@ -189,6 +268,10 @@ function previewStoryUpdate() {
   const days = Number(daysText);
   const title = params.get('titel')?.trim() ?? '';
   const note = params.get('note')?.trim() ?? '';
+  const coinFields = [['guld', 'gold', 'Guld'], ['soelv', 'silver', 'Sølv'], ['kobber', 'copper', 'Kobber']];
+  const coins = coinFields.filter(([param]) => params.has(param)).map(([param, field, label]) =>
+    ({field, label, amount: params.get(param)}));
+  const encodedChanges = params.get('aendringer');
   const box = document.getElementById('storyUpdate');
   box.hidden = false;
   const close = () => {
@@ -207,7 +290,8 @@ function previewStoryUpdate() {
     box.scrollIntoView({block:'nearest'});
   };
   if (!/^[A-Za-z0-9_-]{8,80}$/.test(id) || !/^\d{1,5}$/.test(daysText) ||
-      title.length > 120 || note.length > 2000 || (!days && !title && !note)) {
+      title.length > 120 || note.length > 2000 ||
+      coins.some(({amount}) => !/^\d{1,15}$/.test(amount)) || (!days && !title && !note && !coins.length && !encodedChanges) || (encodedChanges?.length ?? 0) > 12000) {
     show('Linket indeholder en ugyldig opdatering.');
     return;
   }
@@ -223,18 +307,40 @@ function previewStoryUpdate() {
       show('Den gemte spildag kunne ikke læses.');
       return;
     }
+    let changes;
+    let proposed;
+    try {
+      changes = encodedChanges ? JSON.parse(encodedChanges) : {};
+      proposed = sessionChanges(snapshot, changes);
+      if (coins.length && changes.currency) throw Error('Angiv økonomien ét sted i linket.');
+    } catch (error) {
+      show(error instanceof SyntaxError ? 'Linkets ændringer kunne ikke læses.' : error.message);
+      return;
+    }
+    if (!days && !title && !note && !coins.length && !proposed.preview.length) {
+      show('Der er ingen nye ændringer at gemme.');
+      return;
+    }
     const heading = title || 'Historieopdatering';
     const message = `${days} spildage · ${fantasyDate(from)} → ${fantasyDate(to)}${title || note ? ` · ${heading}${note ? ` — ${note}` : ''}` : ''}`;
-    show(message, 'Gem opdatering', () => {
+    const balanceChanges = coins.map(({field, label, amount}) =>
+      `${label} ${snapshot.currency?.[field] ?? 'Ikke fastlagt'} → ${Number(amount)}`);
+    show([message, ...balanceChanges, ...proposed.preview].join(' · '), 'Gem opdatering', () => {
       try {
         const latest = readLatest();
-        if (wasApplied(latest) || Number(latest.world.day) !== from) {
+        const refreshed = sessionChanges(latest, changes);
+        if (wasApplied(latest) || Number(latest.world.day) !== from ||
+          JSON.stringify(refreshed.preview) !== JSON.stringify(proposed.preview) ||
+          coins.some(({field}) => latest.currency?.[field] !== snapshot.currency?.[field])) {
           previewStoryUpdate();
           return;
         }
         const updated = {
           ...latest,
-          world: {...latest.world, day: to},
+          ...refreshed.update,
+          world: {...latest.world, ...refreshed.update.world, day: to},
+          ...(coins.length ? {currency: {...latest.currency,
+            ...Object.fromEntries(coins.map(({field, amount}) => [field, Number(amount)]))}} : {}),
           storyUpdateIds: [...(latest.storyUpdateIds ?? []), id],
           history: [...(latest.history ?? []), {day:to, type:'historie', summary:days ? `${heading} · +${days} spildage` : heading}],
           journal: title || note ? [...(latest.journal ?? []), {day:to, title:heading, text:note}] : latest.journal
@@ -242,7 +348,8 @@ function previewStoryUpdate() {
         localStorage.setItem('orion-v1', JSON.stringify(updated));
         data = updated;
         weekOffset = 0;
-        active = 'Calendar';
+        active = coins.length || changes.character || changes.currency ? 'Character' :
+          changes.skills ? 'Skills' : 'Calendar';
         render();
         window.history.replaceState(null, '', location.pathname + location.search);
         show('Opdateringen er gemt.');
